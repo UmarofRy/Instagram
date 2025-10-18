@@ -603,6 +603,23 @@ body.dark .icon-btn:hover {
   color: var(--text-muted);
 }
 
+/* Buttons - shared */
+.danger-btn {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  border: 1px solid var(--danger-red);
+  background: transparent;
+  color: var(--danger-red);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.danger-btn:hover {
+  background: rgba(237, 73, 86, 0.08);
+}
+
 .text-danger {
   color: var(--danger-red);
 }
