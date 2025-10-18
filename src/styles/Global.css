@@ -14,6 +14,11 @@
   --text-muted: #8e8e8e;
   --border-light: #dbdbdb;
   --placeholder-light: #a8a8a8;
+  /* Requested global variables */
+  --accent: #0095f6;
+  --shadow: 0 10px 30px rgba(0,0,0,0.08);
+  --bg: var(--bg-light);
+  --text: var(--text-primary);
 
   /* Color Palette - Dark Mode */
   --bg-dark: #000000;
@@ -123,6 +128,8 @@ body.dark {
   --input-bg: #1a1a1a;
   --glass-bg: var(--glass-bg-dark);
   --neomorph: var(--neomorph-dark);
+  --accent: #4ea8ff;
+  --shadow: 0 10px 30px rgba(0,0,0,0.35);
 }
 
 /* ==================== BASE STYLES ==================== */
@@ -601,6 +608,36 @@ body.dark .icon-btn:hover {
 
 .text-muted {
   color: var(--text-muted);
+}
+
+/* Buttons - shared */
+.icon-btn {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--neomorph);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-base), color var(--transition-base);
+}
+.icon-btn:hover { transform: translateY(-1px) scale(1.02); box-shadow: var(--shadow); }
+.icon-btn:active { transform: translateY(0); }
+
+/* Toast */
+.admin-toast { position: fixed; bottom: calc(var(--bottom-nav-height, 60px) + 20px); left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.85); color: #fff; padding: var(--spacing-md) var(--spacing-lg); border-radius: var(--radius-full); font-size: 12px; box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(6px); animation: fadeIn 0.2s ease, slideUp 0.2s ease; z-index: var(--z-fixed); }
+
+.danger-btn {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  border: 1px solid var(--danger-red);
+  background: transparent;
+  color: var(--danger-red);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.danger-btn:hover {
+  background: rgba(237, 73, 86, 0.08);
 }
 
 .text-danger {

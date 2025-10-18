@@ -8,6 +8,7 @@ import Reels from '../pages/Reels.jsx'
 import AdminPanel from '../pages/AdminPanel.jsx'
 import Messages from '../pages/Messages.jsx'
 import Login from '../pages/Login.jsx'
+import Post from '../pages/Post.jsx'
 
 import Notifications from '../pages/Notifications.jsx'
 import ProtectedRoute from '../components/ProtectedRoute.jsx'
@@ -23,6 +24,7 @@ export default function AppRouter() {
       <Route path="/upload" element={<Upload />} />
       <Route path="/reels" element={<Reels />} />
       <Route path="/profile" element={<Profile />} />
+      <Route path="/post/:id" element={<Post />} />
       <Route path="/notifications" element={<ProtectedRoute><Notifications /></ProtectedRoute>} />
       <Route path="/messages" element={<ProtectedRoute><Messages /></ProtectedRoute>} />
       <Route path="/admin" element={<ProtectedRoute roles={["admin"]}><AdminPanel /></ProtectedRoute>} />

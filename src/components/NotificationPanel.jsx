@@ -8,7 +8,7 @@ export default function NotificationPanel({ user, open }) {
   const { items, markAllRead } = useNotifications()
   const [users, setUsers] = useState([])
 
-  useEffect(() => { if (open) markAllRead() }, [open])
+  useEffect(() => { if (open) markAllRead() }, [open, markAllRead])
   useEffect(() => { (async ()=>{ const u = await getUsers(); setUsers(u||[]) })() }, [])
 
   const byId = useMemo(() => Object.fromEntries(users.map(u => [String(u.id), u])), [users])
@@ -24,19 +24,22 @@ export default function NotificationPanel({ user, open }) {
   }
 
   return (
-    <div className={`notif-panel ${open ? 'open' : ''}`}>
-      <div className="notif-header">
-        <div className="notif-title">Notifications</div>
+    <div className={`notif-panel ${open ? 'open' : ''}`} role="dialog" aria-label="Notifications">
+      <div className="notif-panel-header">
+        <div className="notif-panel-title">Notifications</div>
         <Link to="/notifications" className="outline-btn">View all</Link>
       </div>
-      <div className="notif-list">
+      <ul className="notif-panel-list">
         {items.slice(0,10).map((n) => {
           const to = n.type === 'message' ? '/messages' : n.type === 'follow' ? '/profile' : n.type === 'comment' ? '/' : '/'
           return (
-            <Link key={n.id} to={to} className={`notification-card ${n.read ? 'read' : ''}`}>{readable(n)}</Link>
+            <li key={n.id}>
+              <Link to={to} className={`notif-panel-item ${n.read ? '' : 'unread'}`}>{readable(n)}</Link>
+            </li>
           )
         })}
-      </div>
+        {items.length === 0 && <li className="notif-panel-empty">You're all caught up</li>}
+      </ul>
     </div>
   )
 }

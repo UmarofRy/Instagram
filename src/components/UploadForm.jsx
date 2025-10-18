@@ -144,9 +144,9 @@ export default function UploadForm() {
         {preview && (
           <div className="preview-box">
             {file?.type.startsWith('video/') ? (
-              <video src={preview} controls />
+              <video src={preview} controls controlsList="nodownload noplaybackrate noremoteplayback" preload="metadata" onContextMenu={(e)=>e.preventDefault()} />
             ) : (
-              <img src={preview} alt="preview" />
+              <img src={preview} alt="preview" loading="lazy" decoding="async" draggable={false} onContextMenu={(e)=>e.preventDefault()} />
             )}
           </div>
         )}

@@ -151,7 +151,7 @@ export default function Messages() {
             </div>
             <div className="chat-scroll">
               {msgs.length === 0 && <div className="chat-no-messages">No messages yet. Start a conversation!</div>}
-              {msgs.map(m => (<MessageBubble key={m.id} me={user} msg={m} />))}
+              {msgs.map(m => (<MessageBubble key={m.id} me={user} peer={active} msg={m} />))}
               {isTyping && <div className="typing-indicator"><span></span><span></span><span></span></div>}
               <div ref={endRef} />
             </div>

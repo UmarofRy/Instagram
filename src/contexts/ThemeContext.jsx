@@ -12,7 +12,12 @@ function reducer(state, action) {
 }
 
 export function ThemeProvider({ children }) {
-  const initial = typeof window !== 'undefined' ? (localStorage.getItem('svapp_theme') || 'light') : 'light'
+  let initial = 'light'
+  if (typeof window !== 'undefined') {
+    const saved = localStorage.getItem('svapp_theme')
+    if (saved) initial = saved
+    else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) initial = 'dark'
+  }
   const [state, dispatch] = useReducer(reducer, { theme: initial })
 
   useEffect(() => {

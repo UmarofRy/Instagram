@@ -1,66 +1,52 @@
 /* ==================== MESSAGE BUBBLE ==================== */
 
-.message-bubble {
+/* New alignment row matching component markup */
+.bubble-row {
   display: flex;
-  margin-bottom: var(--spacing-lg);
+  align-items: flex-end;
+  gap: var(--spacing-sm);
+  padding: 0 var(--spacing-sm);
   animation: slideUp 0.2s ease;
 }
 
-.message-bubble.sent {
+.bubble-row.mine {
   justify-content: flex-end;
 }
 
-.message-bubble.received {
-  justify-content: flex-start;
-}
-
-.bubble-content {
-  max-width: 60%;
+.bubble-row .bubble {
+  max-width: 62%;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-sm);
 }
 
 @media (max-width: 479px) {
-  .bubble-content {
-    max-width: 75%;
-  }
+  .bubble-row .bubble { max-width: 78%; }
 }
 
+/* Aesthetic bubble styles */
 .bubble-text {
   padding: var(--spacing-md) var(--spacing-lg);
-  border-radius: var(--radius-xl);
+  border-radius: 18px;
   font-size: 13px;
   line-height: 1.4;
   word-wrap: break-word;
-  animation: scaleIn 0.2s ease;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
 }
 
-.message-bubble.sent .bubble-text {
-  background: var(--primary-blue);
-  color: white;
+.bubble-row.mine .bubble-text {
+  background: linear-gradient(135deg, #ffffff, rgba(0,149,246,0.08));
+  color: var(--text);
+  border: 1px solid var(--border);
 }
 
-.message-bubble.received .bubble-text {
+.bubble-row.theirs .bubble-text {
   background: rgba(0, 0, 0, 0.05);
   color: var(--text);
 }
 
-body.dark .message-bubble.received .bubble-text {
+body.dark .bubble-row.theirs .bubble-text {
   background: var(--bg-secondary);
-}
-
-.bubble-image {
-  max-width: 100%;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  max-height: 200px;
-}
-
-.bubble-image img {
-  width: 100%;
-  height: auto;
-  display: block;
 }
 
 .bubble-time {
@@ -70,38 +56,38 @@ body.dark .message-bubble.received .bubble-text {
   margin-top: var(--spacing-xs);
 }
 
-.message-bubble.received .bubble-time {
-  text-align: left;
+.bubble-row.theirs .bubble-time { text-align: left; }
+
+/* Avatars aligned to bubble edge */
+.bubble-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--primary-blue), var(--primary-pink));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
+
+.bubble-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.avatar-fallback { color: #fff; font-weight: var(--font-weight-semibold); font-size: 12px; }
+
+/* Legacy classes kept for compatibility */
+.message-bubble { display: flex; margin-bottom: var(--spacing-lg); animation: slideUp 0.2s ease; }
+.message-bubble.sent { justify-content: flex-end; }
+.message-bubble.received { justify-content: flex-start; }
+.bubble-content { max-width: 60%; display: flex; flex-direction: column; gap: var(--spacing-sm); }
+@media (max-width: 479px) { .bubble-content { max-width: 75%; } }
+.message-bubble.sent .bubble-text { background: var(--primary-blue); color: white; }
+.message-bubble.received .bubble-text { background: rgba(0, 0, 0, 0.05); color: var(--text); }
+body.dark .message-bubble.received .bubble-text { background: var(--bg-secondary); }
 
 /* Typing Indicator */
-.typing-indicator {
-  display: flex;
-  gap: 4px;
-  align-items: center;
-  padding: var(--spacing-md) var(--spacing-lg);
-  border-radius: var(--radius-xl);
-  background: rgba(0, 0, 0, 0.05);
-  width: fit-content;
-  animation: slideUp 0.2s ease;
-}
-
-body.dark .typing-indicator {
-  background: var(--bg-secondary);
-}
-
-.typing-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--text-muted);
-  animation: typingDot var(--transition-slow) infinite;
-}
-
-.typing-dot:nth-child(2) {
-  animation-delay: 0.15s;
-}
-
-.typing-dot:nth-child(3) {
-  animation-delay: 0.3s;
-}
+.typing-indicator { display: flex; gap: 4px; align-items: center; padding: var(--spacing-md) var(--spacing-lg); border-radius: var(--radius-xl); background: rgba(0, 0, 0, 0.05); width: fit-content; animation: slideUp 0.2s ease; }
+body.dark .typing-indicator { background: var(--bg-secondary); }
+.typing-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text-muted); animation: typingDot var(--transition-slow) infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }

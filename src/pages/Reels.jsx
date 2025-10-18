@@ -81,19 +81,29 @@ export default function Reels() {
         {posts[idx] ? (
           <div className="reel-item">
             {isVideo(posts[idx].mediaUrl) ? (
-              <video 
-                className="reel-video" 
-                src={posts[idx].mediaUrl} 
-                muted 
-                autoPlay 
-                loop 
+              <video
+                className="reel-video"
+                src={posts[idx].mediaUrl}
+                muted
+                autoPlay
+                loop
                 playsInline
+                controls
+                controlsList="nodownload noplaybackrate noremoteplayback"
+                preload="metadata"
+                onContextMenu={(e)=>e.preventDefault()}
+                onDragStart={(e)=>e.preventDefault()}
               />
             ) : (
-              <img 
-                className="reel-image" 
-                src={posts[idx].mediaUrl} 
+              <img
+                className="reel-image"
+                src={posts[idx].mediaUrl}
                 alt={posts[idx].title || 'Post'}
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+                onDragStart={(e)=>e.preventDefault()}
+                onContextMenu={(e)=>e.preventDefault()}
               />
             )}
             <div className="reel-overlay">
@@ -152,9 +162,9 @@ export default function Reels() {
             aria-label={`Reel ${i + 1}`}
           >
             {isVideo(p.mediaUrl) ? (
-              <video src={p.mediaUrl} muted playsInline />
+              <video src={p.mediaUrl} muted playsInline preload="metadata" onContextMenu={(e)=>e.preventDefault()} />
             ) : (
-              <img src={p.mediaUrl} alt={`Reel ${i + 1}`} />
+              <img src={p.mediaUrl} alt={`Reel ${i + 1}`} loading="lazy" decoding="async" draggable={false} onContextMenu={(e)=>e.preventDefault()} />
             )}
           </button>
         ))}

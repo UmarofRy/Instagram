@@ -53,7 +53,7 @@ export default function AdminTable({ items, columns, onEdit, onDelete, actions, 
   }
 
   return (
-    <div className="admin-table-wrap">
+    <div className="admin-table-wrapper">
       <div className="admin-table-toolbar">
         <input className="table-search" placeholder="Search..." value={query} onChange={(e)=>{ setPage(1); setQuery(e.target.value) }} />
         <div className="table-tools">
