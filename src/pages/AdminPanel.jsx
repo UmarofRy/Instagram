@@ -6,6 +6,8 @@ import { listFollows } from '../api/follows.js'
 import { listLogs, createLog, deleteLog } from '../api/logs.js'
 import { listMessages } from '../api/messages.js'
 import { listNotifications, createNotification } from '../api/notifications.js'
+import { getAdmins, createAdmin, updateAdmin, deleteAdmin } from '../api/Admin_API.js'
+import LoadingSpinner from '../components/LoadingSpinner.jsx'
 import '../styles/AdminPanel.css'
 
 export default function AdminPanel() {
@@ -16,6 +18,9 @@ export default function AdminPanel() {
   const [logs, setLogs] = useState([])
   const [messages, setMessages] = useState([])
   const [notifs, setNotifs] = useState([])
+  const [admins, setAdmins] = useState([])
+  const [adminsLoading, setAdminsLoading] = useState(true)
+  const [toast, setToast] = useState('')
 
   const load = async () => {
     const [u, p, c, f, l, m, n] = await Promise.all([getUsers(), getPosts(), getComments(), listFollows(), listLogs(), listMessages(), listNotifications()])
@@ -29,6 +34,7 @@ export default function AdminPanel() {
   }
 
   useEffect(() => { load() }, [])
+  useEffect(() => { (async ()=>{ setAdminsLoading(true); const a = await getAdmins(); setAdmins(a||[]); setAdminsLoading(false) })() }, [])
 
   const editUser = async (u) => {
     const nickname = prompt('Nickname', u.nickname) ?? u.nickname
@@ -68,6 +74,25 @@ export default function AdminPanel() {
 
   const stats = useMemo(() => ({ users: users.length, posts: posts.length, comments: comments.length }), [users, posts, comments])
 
+  const showToast = (msg) => { setToast(msg); setTimeout(()=> setToast(''), 1800) }
+
+  const addAdmin = async () => {
+    const name = prompt('Admin name')
+    if (name == null || !name.trim()) return
+    const email = prompt('Admin email') || ''
+    const payload = { name: name.trim(), email: email.trim() }
+    try { const created = await createAdmin(payload); setAdmins(prev => [...prev, created]); showToast('Admin created') } catch(e){ console.error(e) }
+  }
+  const editAdmin = async (a) => {
+    const name = prompt('Admin name', a.name || a.fullName || a.nickname || '') ?? a.name
+    const email = prompt('Admin email', a.email || '') ?? a.email
+    try { const updated = await updateAdmin(a.id, { ...a, name, email }); setAdmins(prev => prev.map(x=> String(x.id)===String(a.id) ? updated : x)); showToast('Admin updated') } catch(e){ console.error(e) }
+  }
+  const delAdmin = async (a) => {
+    if(!confirm('Delete this admin?')) return
+    try { await deleteAdmin(a.id); setAdmins(prev => prev.filter(x=> String(x.id)!==String(a.id))); showToast('Admin deleted') } catch(e){ console.error(e) }
+  }
+
   return (
     <div className="admin-page">
       <h2 className="page-title">Admin Panel</h2>
@@ -76,6 +101,30 @@ export default function AdminPanel() {
         <div className="stat-box"><span className="stat-num">{stats.posts}</span><span className="stat-label">Posts</span></div>
         <div className="stat-box"><span className="stat-num">{stats.comments}</span><span className="stat-label">Comments</span></div>
       </div>
+
+      <section className="admin-section">
+        <h3 className="section-title">Admins</h3>
+        <div className="section-controls">
+          <button className="primary-btn" onClick={addAdmin}>Add Admin</button>
+        </div>
+        {adminsLoading ? (
+          <div className="table-loading"><span className="table-loader"></span> Loading admins...</div>
+        ) : (
+          <AdminTable
+            storageKey="admin_admins"
+            items={admins}
+            columns={[
+              { key: 'id', title: 'ID' },
+              { key: 'name', title: 'Name', render: (v,row)=> v || row.fullName || row.nickname || '' },
+              { key: 'email', title: 'Email' },
+              { key: 'role', title: 'Role', render: (v)=> v || 'admin' },
+            ]}
+            searchKeys={[ 'id', 'name', 'email', 'role' ]}
+            onEdit={editAdmin}
+            onDelete={delAdmin}
+          />
+        )}
+      </section>
 
       <section className="admin-section">
         <h3 className="section-title">Users</h3>
@@ -192,6 +241,7 @@ export default function AdminPanel() {
           onDelete={async (log) => { await deleteLog(log.id); load() }}
         />
       </section>
+      {toast && <div className="admin-toast">{toast}</div>}
     </div>
   )
 }
