@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import '../styles/VideoCard.css'
 
 function isVideo(url = '') {
@@ -8,6 +8,7 @@ function isVideo(url = '') {
 export default function VideoCard({ post, channel }) {
   const mediaRef = useRef(null)
   const verified = useMemo(() => (channel?.subscribers || 0) > 10 || post?.verified, [channel, post])
+  const [copied, setCopied] = useState(false)
 
   const onMouseEnter = () => {
     const el = mediaRef.current
@@ -18,18 +19,50 @@ export default function VideoCard({ post, channel }) {
     if (el && el.tagName === 'VIDEO') el.pause()
   }
 
+  const preventDownload = (e) => { e.preventDefault() }
+  const preventDrag = (e) => { e.preventDefault() }
+  const share = async () => {
+    const url = `${window.location.origin}/post/${post.id}`
+    try {
+      await navigator.clipboard.writeText(url)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1500)
+    } catch {}
+  }
+
   return (
     <article className="card video-item" onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave}>
-      <div className="media-box">
+      <div className="media-box" onContextMenu={preventDownload}>
         {isVideo(post.mediaUrl) ? (
-          <video ref={mediaRef} src={post.mediaUrl} muted loop playsInline />
+          <video
+            ref={mediaRef}
+            src={post.mediaUrl}
+            muted
+            loop
+            playsInline
+            controls
+            controlsList="nodownload noplaybackrate noremoteplayback"
+            preload="metadata"
+            onDragStart={preventDrag}
+          />
         ) : (
-          <img ref={mediaRef} src={post.mediaUrl} alt={post.title || 'post'} />
+          <img
+            ref={mediaRef}
+            src={post.mediaUrl}
+            alt={post.title || 'post'}
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+            onDragStart={preventDrag}
+          />
         )}
       </div>
       <div className="meta">
-        <div className="title-row">
+        <div className="title-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
           <h3 className="media-title">{post.title || 'Untitled'}</h3>
+          <button className="outline-btn" onClick={share} aria-label="Share post">
+            {copied ? 'Copied' : 'Share'}
+          </button>
         </div>
         <div className="channel-row">
           <span className="channel-name">{post.authorNickname || 'Unknown'}</span>
