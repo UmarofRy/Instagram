@@ -14,6 +14,11 @@
   --text-muted: #8e8e8e;
   --border-light: #dbdbdb;
   --placeholder-light: #a8a8a8;
+  /* Requested global variables */
+  --accent: #0095f6;
+  --shadow: 0 10px 30px rgba(0,0,0,0.08);
+  --bg: var(--bg-light);
+  --text: var(--text-primary);
 
   /* Color Palette - Dark Mode */
   --bg-dark: #000000;
@@ -123,6 +128,8 @@ body.dark {
   --input-bg: #1a1a1a;
   --glass-bg: var(--glass-bg-dark);
   --neomorph: var(--neomorph-dark);
+  --accent: #4ea8ff;
+  --shadow: 0 10px 30px rgba(0,0,0,0.35);
 }
 
 /* ==================== BASE STYLES ==================== */
@@ -604,6 +611,16 @@ body.dark .icon-btn:hover {
 }
 
 /* Buttons - shared */
+.icon-btn {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--neomorph);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-base), color var(--transition-base);
+}
+.icon-btn:hover { transform: translateY(-1px) scale(1.02); box-shadow: var(--shadow); }
+.icon-btn:active { transform: translateY(0); }
+
 .danger-btn {
   padding: var(--spacing-sm) var(--spacing-lg);
   font-size: 13px;
